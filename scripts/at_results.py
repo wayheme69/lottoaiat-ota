@@ -37,7 +37,8 @@ def draw(d):
             "payouts": pay or None, "winners": win or None, "jackpotCarried": jp}
 
 def main():
-    api = get("/results/lotto/30")
+    # 27/11/2026 : lotterien.at a déplacé le Lotto vers /resultsnew (l'ancien /results/lotto répond « [] »)
+    api = get("/resultsnew/lotto/30") or get("/results/lotto/30")
     draws = [draw(d) for d in api]
     draws.sort(key=lambda x: x["date"], reverse=True)
     assert len(draws) >= 20, "trop peu de tirages"
